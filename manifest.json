@@ -1,0 +1,20 @@
+{
+  "name": "视创工坊",
+  "short_name": "视创工坊",
+  "description": "视频创作者的一站式工作台——脚本创作、分镜规划、素材管理、字幕生成、发布排期",
+  "start_url": "/workspace",
+  "scope": "/workspace",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0b1a",
+  "theme_color": "#6c63ff",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

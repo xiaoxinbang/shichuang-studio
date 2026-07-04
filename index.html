@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>视创工坊 - 视频创作者工作台 | xiaoxinbang.com</title>
+
+<!-- ===== SEO Meta ===== -->
+<meta name="description" content="视创工坊 - 视频创作者的一站式工作台，支持脚本创作、分镜规划、素材管理、字幕生成、发布排期和数据分析。">
+<meta name="keywords" content="视频创作,视频脚本,分镜,字幕,视频管理,创作者工具,自媒体">
+<meta name="author" content="孝心帮">
+<meta name="robots" content="index, follow">
+
+<!-- ===== Social Sharing (Open Graph) ===== -->
+<meta property="og:title" content="视创工坊 - 视频创作者工作台">
+<meta property="og:description" content="一站式视频创作全流程管理工具，助力内容创作者高效产出">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xiaoxinbang.com/workspace">
+<meta property="og:image" content="https://xiaoxinbang.com/workspace/og-image.png">
+<meta property="og:locale" content="zh_CN">
+
+<!-- ===== WeChat Sharing ===== -->
+<meta name="wechat-title" content="视创工坊 - 视频创作者工作台">
+<meta name="wechat-description" content="一站式视频创作全流程管理工具，脚本/分镜/素材/字幕/排期/数据分析">
+<meta name="wechat-image" content="https://xiaoxinbang.com/workspace/og-image.png">
+
+<!-- ===== Twitter Card ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="视创工坊 - 视频创作者工作台">
+<meta name="twitter:description" content="一站式视频创作全流程管理工具">
+
+<!-- ===== PWA / App ===== -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="视创工坊">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://xiaoxinbang.com/workspace">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236c63ff'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E🎬%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236c63ff'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E🎬%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#6c63ff">
+<meta name="application-name" content="视创工坊">
+
+<!-- ===== Styles ===== -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Splash Screen ===== -->
+<div class="splash-screen" id="splashScreen">
+  <div class="splash-logo"><i class="fas fa-film"></i></div>
+  <h1>视创<span style="color:var(--accent-1);">工坊</span></h1>
+  <p>视频创作者工作台</p>
+  <div class="splash-loader"></div>
+</div>
+
+<!-- ===== Mobile Overlay ===== -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- ===== App Container ===== -->
+<div class="app-container">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo" onclick="switchTab('dashboard')">
+      <div class="logo-icon"><i class="fas fa-film"></i></div>
+      <h1>视创<span>工坊</span></h1>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">工作台</div>
+        <a class="nav-item active" data-tab="dashboard"><i class="fas fa-th-large"></i> 仪表盘</a>
+        <a class="nav-item" data-tab="scripts"><i class="fas fa-feather"></i> 脚本工坊</a>
+        <a class="nav-item" data-tab="storyboard"><i class="fas fa-clapperboard"></i> 分镜规划</a>
+        <a class="nav-item" data-tab="assets"><i class="fas fa-folder-open"></i> 素材管理</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">制作</div>
+        <a class="nav-item" data-tab="timeline"><i class="fas fa-timeline"></i> 项目时间线</a>
+        <a class="nav-item" data-tab="subtitles"><i class="fas fa-closed-captioning"></i> 字幕工具</a>
+        <a class="nav-item" data-tab="calendar"><i class="fas fa-calendar-alt"></i> 发布排期</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">数据</div>
+        <a class="nav-item" data-tab="analytics"><i class="fas fa-chart-line"></i> 数据中心</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="header">
+      <button class="header-btn" id="menuToggle" style="display:none;" aria-label="菜单"><i class="fas fa-bars"></i></button>
+      <div class="header-left">
+        <h2 id="pageTitle">仪表盘</h2>
+        <span class="subtitle" id="pageSubtitle">视频创作项目概览</span>
+      </div>
+      <div class="header-right">
+        <button class="header-btn" id="themeToggle" title="切换主题" aria-label="切换主题"><i class="fas fa-moon"></i></button>
+        <button class="header-btn" title="通知" aria-label="通知" style="position:relative;">
+          <i class="fas fa-bell"></i>
+          <span style="position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--accent-red);"></span>
+        </button>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--accent-gradient);display:flex;align-items:center;justify-content:center;font-size:12px;color:white;font-weight:600;cursor:pointer;" title="个人中心">创</div>
+      </div>
+    </header>
+
+    <div class="content-area" id="contentArea">
+      <!-- Dashboard -->
+      <div class="tab-content active" id="tabDashboard">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-bolt" style="color:var(--accent-1);margin-right:8px;"></i>最近活动</span></div>
+            <ul class="activity-list" id="activityList"></ul>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-plus-circle" style="color:var(--accent-1);margin-right:8px;"></i>快捷创建</span></div>
+            <div class="quick-actions">
+              <div class="quick-action" onclick="switchTab('scripts')"><i class="fas fa-feather"></i><span>新建脚本</span></div>
+              <div class="quick-action" onclick="addShot();switchTab('storyboard')"><i class="fas fa-clapperboard"></i><span>新建分镜</span></div>
+              <div class="quick-action" onclick="switchTab('timeline')"><i class="fas fa-timeline"></i><span>新建任务</span></div>
+              <div class="quick-action" onclick="showNewPostModal()"><i class="fas fa-calendar-plus"></i><span>排期发布</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Script Studio -->
+      <div class="tab-content" id="tabScripts">
+        <div class="page-header">
+          <div><h3>📝 脚本工坊</h3><div class="page-subtitle">创作与管理视频脚本</div></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="exportScript()"><i class="fas fa-download"></i> 导出</button>
+            <button class="btn btn-primary btn-sm" onclick="showNewScriptModal()"><i class="fas fa-plus"></i> 新建脚本</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:280px 1fr;gap:16px;">
+          <div>
+            <div class="card" style="margin-bottom:12px;">
+              <div class="card-header"><span class="card-title">脚本列表</span></div>
+              <ul class="activity-list" id="scriptList"></ul>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title"><i class="fas fa-magic" style="color:var(--accent-1);"></i> 脚本模板</span></div>
+              <div class="script-templates" id="scriptTemplates"></div>
+            </div>
+          </div>
+          <div class="card" id="scriptEditor">
+            <div style="text-align:center;padding:40px;color:var(--text-muted);">
+              <i class="fas fa-feather" style="font-size:40px;margin-bottom:12px;opacity:0.5;"></i>
+              <p>选择一个脚本开始编辑，或新建一个脚本</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storyboard -->
+      <div class="tab-content" id="tabStoryboard">
+        <div class="page-header">
+          <div><h3>🎬 分镜规划板</h3><div class="page-subtitle">可视化镜头规划与排列</div></div>
+          <button class="btn btn-primary btn-sm" onclick="addShot()"><i class="fas fa-plus"></i> 添加镜头</button>
+        </div>
+        <div class="card">
+          <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+            <input class="form-input" id="storyboardFilter" placeholder="搜索分镜..." style="width:200px;" oninput="renderStoryboard()">
+            <span id="shotCount" style="font-size:12px;color:var(--text-muted);"></span>
+          </div>
+          <ul class="shot-list" id="shotList"></ul>
+        </div>
+      </div>
+
+      <!-- Assets -->
+      <div class="tab-content" id="tabAssets">
+        <div class="page-header">
+          <div><h3>📁 素材管理库</h3><div class="page-subtitle">管理视频、音频、图片等创作素材</div></div>
+          <button class="btn btn-primary btn-sm" onclick="showNewAssetModal()"><i class="fas fa-upload"></i> 添加素材</button>
+        </div>
+        <div class="card">
+          <div class="asset-filters" id="assetFilters"></div>
+          <input class="form-input" id="assetSearch" placeholder="搜索素材名称..." style="margin-bottom:12px;" oninput="renderAssets()">
+          <div class="asset-grid" id="assetGrid"></div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="tab-content" id="tabTimeline">
+        <div class="page-header">
+          <div><h3>📊 项目时间线</h3><div class="page-subtitle">全流程项目进度管理</div></div>
+          <button class="btn btn-primary btn-sm" onclick="showNewTaskModal()"><i class="fas fa-plus"></i> 添加任务</button>
+        </div>
+        <ul class="phase-list" id="phaseList"></ul>
+      </div>
+
+      <!-- Subtitles -->
+      <div class="tab-content" id="tabSubtitles">
+        <div class="page-header">
+          <div><h3>💬 字幕工具</h3><div class="page-subtitle">快速生成与编辑视频字幕</div></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="clearSubtitles()"><i class="fas fa-trash"></i> 清空</button>
+            <button class="btn btn-primary btn-sm" onclick="exportSRT()"><i class="fas fa-download"></i> 导出SRT</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">输入文案生成字幕</span></div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <textarea class="form-textarea" id="subtitleInput" placeholder="粘贴或输入你的视频文案，一句一行&#10;例如：&#10;大家好，欢迎收看本期视频&#10;今天我们要聊的话题是&#10;首先让我们来看看..." style="min-height:100px;flex:1;"></textarea>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="generateSubtitles()" style="white-space:nowrap;"><i class="fas fa-wand-magic-sparkles"></i> 生成字幕</button>
+              <button class="btn btn-secondary btn-sm" onclick="batchSetTime()" style="white-space:nowrap;"><i class="fas fa-clock"></i> 批量设时间</button>
+            </div>
+          </div>
+          <div class="subtitle-layout">
+            <div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;font-weight:600;">字幕列表 <span id="subtitleCount"></span></div>
+              <ul class="subtitle-list" id="subtitleList"></ul>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;font-weight:600;">SRT 预览</div>
+              <div class="srt-preview" id="srtPreview">点击「生成字幕」开始...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar -->
+      <div class="tab-content" id="tabCalendar">
+        <div class="page-header">
+          <div><h3>📅 发布排期</h3><div class="page-subtitle">规划视频发布日历</div></div>
+          <button class="btn btn-primary btn-sm" onclick="showNewPostModal()"><i class="fas fa-plus"></i> 添加发布</button>
+        </div>
+        <div class="card">
+          <div class="calendar-header">
+            <div class="calendar-title" id="calendarTitle"></div>
+            <div class="calendar-nav">
+              <button class="btn btn-ghost btn-sm" onclick="changeMonth(-1)" aria-label="上个月"><i class="fas fa-chevron-left"></i></button>
+              <button class="btn btn-ghost btn-sm" onclick="changeMonth(1)" aria-label="下个月"><i class="fas fa-chevron-right"></i></button>
+              <button class="btn btn-secondary btn-sm" onclick="goToToday()">今天</button>
+            </div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div class="tab-content" id="tabAnalytics">
+        <div class="page-header">
+          <div><h3>📈 数据中心</h3><div class="page-subtitle">视频数据表现分析</div></div>
+        </div>
+        <div class="stats-grid" id="analyticsStats"></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-chart-bar" style="color:var(--accent-1);margin-right:8px;"></i> 月度播放量</span></div>
+            <div class="chart-container"><div class="chart-bar-group" id="viewChart"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fas fa-trophy" style="color:var(--accent-orange);margin-right:8px;"></i> 热门视频排行</span></div>
+            <ul class="ranking-list" id="rankingList"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ===== Modal ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">标题</span>
+      <button class="modal-close" onclick="closeModal()" aria-label="关闭"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- ===== Script ===== -->
+<script src="js/app.js"></script>
+
+<!-- ===== PWA: Service Worker ===== -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js').catch(() => {});
+}
+</script>
+
+<!-- ===== Analytics (optional) ===== -->
+<script>
+// 百度统计或友盟等统计代码可放在此处
+</script>
+</body>
+</html>
